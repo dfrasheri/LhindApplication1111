@@ -332,7 +332,3 @@ requirements.txt          package versions
 submission.csv            Kaggle forecast from the final ensemble
 submission_hybrid.csv     Kaggle forecast from the hybrid alone
 ```
-
-The Git repository has the same files except the two PDFs, `mlflow.db`, and a few generated
-files under `artifacts/` (prediction tables and a zipped copy of `src/store_sales`). Those are in
-the zip.
