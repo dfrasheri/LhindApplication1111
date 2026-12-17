@@ -1,0 +1,114 @@
+# Databricks Asset Bundle for the store-sales forecaster (Bonus 3: Databricks).
+#
+# Deploy from the project root's `databricks/` folder with the Databricks CLI (v0.218+):
+#     databricks bundle validate -t dev
+#     databricks bundle deploy   -t dev
+#     databricks bundle run      -t dev store_sales_pipeline
+# See the Databricks section of the project README for the one-time workspace setup (Unity Catalog volume with the raw CSVs).
+#
+# Compute: the job runs on **serverless** compute by default (no cluster to size or start; available
+# on Databricks Free Edition and on Azure Databricks Premium). The `azure_classic` target swaps in a
+# classic job cluster on Azure VMs with the ML runtime instead.
+
+bundle:
+  name: store-sales-forecast
+
+variables:
+  catalog:
+    description: Unity Catalog catalog for tables, volume and the registered model
+    default: workspace
+  schema:
+    description: Schema inside the catalog
+    default: store_sales
+  raw_path:
+    description: Folder with the six Kaggle CSVs (a Unity Catalog volume)
+    default: /Volumes/workspace/store_sales/raw
+  deep_seeds:
+    description: Seeds of the network's seed ensemble (comma-separated); fewer = faster
+    default: "42,43,44,45,46"
+  node_type:
+    description: Azure VM type for the classic job cluster (azure_classic target only)
+    default: Standard_D16ds_v5
+
+# Sync the project root (so notebooks can import ../../src), but only code and the two small JSON
+# settings files: not the data, the local MLflow store, the local notebooks or big artifacts.
+sync:
+  paths:
+    - ..
+  exclude:                          # patterns are relative to this folder, hence ../
+    - "../data/**"
+    - "../mlruns/**"
+    - "../mlflow.db"
+    - "../*.zip"
+    - "../*.ipynb"
+    - "../*.csv"
+    - "../artifacts/**/*.parquet"   # artifacts/: keep only the two small JSON settings files
+    - "../artifacts/**/*.joblib"    # (best_params.json, ensemble/weights.json); exclude beats include,
+    - "../artifacts/**/*.png"       # so the big files are excluded by type
+    - "../artifacts/**/*.csv"
+    - "../artifacts/**/*.zip"
+    - "../**/__pycache__/**"
+
+workspace:
+  root_path: /Workspace/Users/${workspace.current_user.userName}/.bundle/${bundle.name}/${bundle.target}
+
+resources:
+  jobs:
+    store_sales_pipeline:
+      name: store-sales-forecast-${bundle.target}
+      tasks:
+        - task_key: prepare
+          notebook_task:
+            notebook_path: ./notebooks/01_prepare_spark.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              raw_path: ${var.raw_path}
+        - task_key: train_register_forecast
+          depends_on:
+            - task_key: prepare
+          notebook_task:
+            notebook_path: ./notebooks/02_train_register.py
+            base_parameters:
+              catalog: ${var.catalog}
+              schema: ${var.schema}
+              raw_path: ${var.raw_path}
+              deep_seeds: ${var.deep_seeds}
+      schedule:
+        quartz_cron_expression: "0 0 6 ? * MON"        # weekly refit, Monday 06:00
+        timezone_id: America/Guayaquil
+        pause_status: PAUSED
+
+targets:
+  dev:
+    mode: development
+    default: true
+
+  prod:
+    mode: production
+    variables:
+      schema: store_sales_prod
+
+  # Classic Azure Databricks: one job cluster with the ML runtime (PyTorch, LightGBM, MLflow preinstalled).
+  azure_classic:
+    mode: development
+    variables:
+      catalog: main
+      raw_path: /Volumes/main/store_sales/raw
+    resources:
+      jobs:
+        store_sales_pipeline:
+          job_clusters:
+            - job_cluster_key: ml_cluster
+              new_cluster:
+                spark_version: 16.4.x-cpu-ml-scala2.12
+                node_type_id: ${var.node_type}
+                num_workers: 2
+                data_security_mode: SINGLE_USER
+                spark_conf:
+                  spark.sql.shuffle.partitions: "64"
+          tasks:
+            - task_key: prepare
+              job_cluster_key: ml_cluster
+            - task_key: train_register_forecast
+              job_cluster_key: ml_cluster

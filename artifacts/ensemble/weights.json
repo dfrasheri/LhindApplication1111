@@ -1,0 +1,17 @@
+{
+  "weights": {
+    "hybrid": 0.3,
+    "regression": 0.05,
+    "by_horizon": 0.35,
+    "deep": 0.3
+  },
+  "reconciliation": "bottom-up",
+  "regression_rounds": 204,
+  "horizon_rounds": {
+    "1": 237,
+    "2": 413,
+    "4": 235,
+    "8": 172,
+    "12": 166
+  }
+}

@@ -1,0 +1,13 @@
+region,year,June units/day,season start,days after 1 Jul,"highest 16-day mean, Jul-Sep (units/day)"
+total,2014,0.0,n/a (no June data),,1053.0625
+total,2015,66.46666666666667,2015-08-08,38.0,1080.875
+total,2016,82.03333333333333,2016-08-07,37.0,1577.0
+total,2017,85.16666666666667,2017-07-23,22.0,3237.1875
+coast,2014,0.0,n/a (no June data),,21.375
+coast,2015,13.033333333333333,2015-08-31,61.0,25.1875
+coast,2016,25.033333333333335,not reached,,28.5
+coast,2017,32.266666666666666,not reached,,39.125
+highlands/Amazon,2014,0.0,n/a (no June data),,1031.6875
+highlands/Amazon,2015,53.43333333333333,2015-08-08,38.0,1055.8125
+highlands/Amazon,2016,57.0,2016-08-06,36.0,1551.0
+highlands/Amazon,2017,52.9,2017-07-22,21.0,3207.5

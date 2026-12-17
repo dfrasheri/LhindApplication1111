@@ -1,0 +1,15 @@
+{
+  "params": {
+    "num_leaves": 511,
+    "min_data_in_leaf": 300,
+    "feature_fraction": 0.8
+  },
+  "num_boost_round": 189,
+  "cv_rmsle_mean": 0.3791682164879657,
+  "cv_rmsle_fold_scores": [
+    0.37966230407244783,
+    0.3694159618829752,
+    0.3884263835084741
+  ],
+  "found_by": "Grid Search"
+}

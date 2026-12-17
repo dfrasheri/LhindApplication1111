@@ -1,0 +1,48 @@
+# Requirements for the LHIND store-sales hybrid forecasting project (notebooks 01 to 12 and src/store_sales).
+#
+# Python 3.14.0 (Windows 11, 64-bit): the pins in the first block are the versions notebooks 01 to 10 were run with
+# (taken from `pip freeze` of that interpreter on 2026-12-16). Python 3.11 or newer should work, but only
+# 3.14 has been tested. Quick start:
+#     python -m venv .venv
+#     .venv\Scripts\python -m pip install -r requirements.txt     (Windows; on Linux/macOS: .venv/bin/python)
+#     .venv\Scripts\python -m jupyter lab                         (or run the notebooks in order, see README)
+#
+# torch: the pin is the plain PyPI wheel, which is the CPU build on Windows (the project was run with
+#   2.9.1+cpu). Notebooks 07 and 08 train on a GPU if a CUDA build of PyTorch is installed instead
+#   (see https://pytorch.org/get-started/locally/); the saved outputs come from an RTX 4070 laptop GPU.
+# pyspark: notebook 09 needs Java 17 or 21 on the machine (JAVA_HOME, or a JDK in ~/.jdks/).
+# nbconvert, jupyterlab: only needed to execute or open the notebooks, not imported by the code.
+#     They were not in the interpreter used for the project; the versions below are the ones the clean
+#     install test resolved and ran with on 2026-12-16.
+#
+# databricks/notebooks/*.py are run on Databricks, not locally; they install their own packages with
+#   %pip install "pandas>=2.2" "lightgbm>=4.5"                                      (01_prepare_spark.py)
+#   %pip install "pandas>=2.2" "lightgbm>=4.5" "mlflow>=3.1" torch (CPU index)      (02_train_register.py)
+
+pandas==2.3.3
+numpy==2.4.1
+scipy==1.17.1
+scikit-learn==1.8.0
+statsmodels==0.15.0
+matplotlib==3.11.2
+lightgbm==4.7.0
+hyperopt==0.3.0
+mlflow==3.18.1
+pyarrow==26.0.1
+joblib==1.5.3
+torch==2.9.1
+pyspark==4.3.0
+
+# Run the notebooks
+ipykernel==7.1.0
+nbclient==0.11.0
+nbconvert==7.18.0
+jupyterlab==4.7.0
+
+# Notebook 11 (11_sequence_models.ipynb, via src/store_sales/sequence.py: LSTM, N-BEATS, N-BEATSx, TFT).
+# Not installed in the interpreter the notebooks 01 to 10 were run with, so these two pins come from the
+# separate GPU environment where notebook 11 is run. Only a `pip install --dry-run`
+# against the pins above was done on 2026-12-16 (resolves without conflict on Python 3.14); the install
+# pulls in ray, optuna and others. Notebooks 01 to 10 and 12 do not need them (sequence.py imports them lazily).
+neuralforecast==3.4.1
+pytorch-lightning==2.6.6

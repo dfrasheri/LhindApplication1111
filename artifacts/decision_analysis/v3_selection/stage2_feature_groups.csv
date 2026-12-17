@@ -1,0 +1,11 @@
+variant,2016-07-30,2016-08-15,2017-03-18,2017-04-03,2017-05-27,2017-06-12,2017-06-28,2017-07-14,cv3_mean,season4_mean,mean8,wins_vs_v3_of_8,cv3_gain_vs_v3,season4_gain_vs_v3,rule,decision
+v3,0.4319,0.7882,0.4952,0.4233,0.401,0.3834,0.3755,0.3966,0.3852,0.5347,0.4619,0,0.0,0.0,reference,
+v2,0.4315,0.7884,0.5085,0.4225,0.4013,0.3875,0.3785,0.4004,0.3888,0.5377,0.4648,2,-0.0036,-0.0031,reference,
+v3-campaign,0.4316,0.7886,0.508,0.4223,0.4024,0.3861,0.3778,0.3978,0.3872,0.5376,0.4643,2,-0.002,-0.003,drop the group only if removing it worsens neither cv3 by >= 0.0003 nor season4 by >= 0.0005,keep
+v3-ly_promo,0.4318,0.7898,0.5006,0.4214,0.4012,0.384,0.3755,0.3961,0.3852,0.5359,0.4626,4,-0.0,-0.0013,drop the group only if removing it worsens neither cv3 by >= 0.0003 nor season4 by >= 0.0005,keep
+v3-fam_yoy,0.4316,0.7894,0.5006,0.4207,0.4003,0.3847,0.3763,0.3976,0.3862,0.5356,0.4626,3,-0.001,-0.0009,drop the group only if removing it worsens neither cv3 by >= 0.0003 nor season4 by >= 0.0005,keep
+v3+promo_depth,0.4303,0.787,0.4963,0.422,0.3998,0.3832,0.3746,0.3955,0.3844,0.5339,0.4611,7,0.0008,0.0007,add if cv3 gain >= 0.0005 and season4 gain >= -0.0005 and wins >= 5 of 8,add
+v3+rel_level,0.4307,0.7891,0.4967,0.4222,0.4018,0.3843,0.376,0.3959,0.3854,0.5347,0.4621,3,-0.0002,-0.0,add if cv3 gain >= 0.0005 and season4 gain >= -0.0005 and wins >= 5 of 8,reject
+v3+group_momentum,0.4321,0.7886,0.4941,0.4206,0.4002,0.3842,0.376,0.3961,0.3854,0.5339,0.4615,4,-0.0002,0.0008,add if cv3 gain >= 0.0005 and season4 gain >= -0.0005 and wins >= 5 of 8,reject
+v3+ly_group_bump,0.4307,0.788,0.4987,0.4211,0.4018,0.3839,0.3759,0.398,0.3859,0.5346,0.4623,3,-0.0008,0.0,add if cv3 gain >= 0.0005 and season4 gain >= -0.0005 and wins >= 5 of 8,reject
+v3+promo_response,0.4315,0.7887,0.4908,0.4234,0.4004,0.3824,0.3747,0.3956,0.3842,0.5336,0.4609,6,0.001,0.0011,add if cv3 gain >= 0.0005 and season4 gain >= -0.0005 and wins >= 5 of 8,add
